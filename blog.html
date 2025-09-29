@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Read expert auto maintenance tips, industry news, and advice from AutoCare Pro's blog.">
+    <title>AutoCare Pro | Blog & Insights</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #e63946;
+            --accent: #f4d03f;
+            --light: #f8f9fa;
+            --dark: #1d3557;
+            --gray: #6c757d;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--gray);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        /* Header - Same as Home */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--secondary); }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        /* Hero */
+        .hero {
+            background: var(--gradient), url('https://images.unsplash.com/photo-1558618047-3c8c76ca7e87?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-blend-mode: overlay;
+            background-size: cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        /* Main Layout */
+        main {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 40px;
+            padding: 80px 0;
+        }
+        /* Blog Posts */
+        .blog-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+            transition: var(--transition);
+        }
+        .blog-card:hover { transform: translateY(-5px); box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+        .blog-card img { width: 100%; height: 250px; object-fit: cover; }
+        .blog-content { padding: 30px; }
+        .blog-meta {
+            display: flex;
+            gap: 20px;
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        .blog-meta i { color: var(--accent); }
+        .blog-content h3 { color: var(--primary); margin-bottom: 15px; font-size: 1.8rem; }
+        .blog-content p { margin-bottom: 20px; }
+        .read-more { color: var(--secondary); font-weight: 600; text-decoration: none; }
+        .featured-post {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .featured-post h2 { margin-bottom: 20px; }
+        /* Sidebar */
+        .sidebar { background: white; border-radius: 20px; padding: 30px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); height: fit-content; position: sticky; top: 100px; }
+        .sidebar h3 { color: var(--primary); margin-bottom: 20px; border-bottom: 2px solid var(--gradient); padding-bottom: 10px; }
+        .categories { list-style: none; }
+        .categories li { margin-bottom: 10px; }
+        .categories a { color: var(--gray); text-decoration: none; transition: var(--transition); display: block; padding: 8px 0; }
+        .categories a:hover { color: var(--secondary); padding-left: 10px; }
+        .recent-posts { list-style: none; }
+        .recent-posts li { margin-bottom: 15px; border-bottom: 1px solid #eee; padding-bottom: 10px; }
+        .recent-posts a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        .newsletter form { display: flex; flex-direction: column; gap: 10px; }
+        .newsletter input { padding: 12px; border: 1px solid #ddd; border-radius: 10px; }
+        .newsletter button { background: var(--gradient); color: white; border: none; padding: 12px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 40px;
+        }
+        .page-btn {
+            padding: 10px 15px;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .page-btn.active { background: var(--gradient); color: white; border-color: var(--gradient); }
+        .page-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+        /* Footer - Same as Home */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 30px; }
+        .footer-col h3 { color: var(--accent); margin-bottom: 20px; }
+        .social-links { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .social-links a { color: white; font-size: 1.5rem; transition: var(--transition); }
+        .social-links a:hover { color: var(--accent); transform: scale(1.2); }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px); background: white; flex-direction: column; align-items: center; justify-content: center; transition: left 0.3s; }
+            .nav-links.active { left: 0; }
+            main { grid-template-columns: 1fr; gap: 20px; }
+            .sidebar { position: static; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Auto<span>Care</span> Pro</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html" class="active">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Insights & Tips</h1>
+            <p>Stay informed with our latest articles on auto care, trends, and expert advice.</p>
+        </div>
+    </section>
+
+    <main class="container">
+        <div class="blog-posts">
+            <article class="featured-post">
+                <h2>Top 10 Winter Driving Tips for 2023</h2>
+                <p>Prepare your vehicle for the cold season with these essential checks and habits to ensure safety and reliability.</p>
+                <a href="#" class="read-more" style="color: var(--accent);">Read Full Article</a>
+            </article>
+
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1598228742006-2e4a9a0a9d5c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Warning Signs">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="far fa-calendar"></i> December 5, 2023</span>
+                        <span><i class="far fa-user"></i> Mike Johnson</span>
+                        <span><i class="far fa-folder"></i> Maintenance</span>
+                    </div>
+                    <h3>5 Dashboard Warning Lights You Can't Ignore</h3>
+                    <p>Dashboard lights are your car's way of communicating issues. Learn what each one means and how to respond quickly to avoid major problems.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1552519507-da3b142c6e3d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="EV Trends">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="far fa-calendar"></i> November 20, 2023</span>
+                        <span><i class="far fa-user"></i> Sarah Lee</span>
+                        <span><i class="far fa-folder"></i> Electric Vehicles</span>
+                    </div>
+                    <h3>The Rise of EVs: What Owners Need to Know</h3>
+                    <p>Electric vehicles are transforming the auto industry. Discover maintenance differences, battery care, and charging tips for EV owners.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1605733513597-a8f8341084e6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Tire Care">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="far fa-calendar"></i> October 15, 2023</span>
+                        <span><i class="far fa-user"></i> John Ramirez</span>
+                        <span><i class="far fa-folder"></i> Tires</span>
+                    </div>
+                    <h3>When to Replace Your Tires: A Complete Guide</h3>
+                    <p>Tires are crucial for safety and performance. Understand tread depth, age limits, and signs of wear to make informed decisions.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <article class="blog-card">
+                <img src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Oil Myths">
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <span><i class="far fa-calendar"></i> September 10, 2023</span>
+                        <span><i class="far fa-user"></i> Lisa Chen</span>
+                        <span><i class="far fa-folder"></i> Myths</span>
+                    </div>
+                    <h3>Debunking Common Oil Change Myths</h3>
+                    <p>From 'every 3,000 miles' to synthetic vs. conventional – separate fact from fiction to optimize your engine's health.</p>
+                    <a href="#" class="read-more">Read More →</a>
+                </div>
+            </article>
+
+            <div class="pagination">
+                <div class="page-btn">« Previous</div>
+                <div class="page-btn active">1</div>
+                <div class="page-btn">2</div>
+                <div class="page-btn">3</div>
+                <div class="page-btn">Next »</div>
+            </div>
+        </div>
+
+        <aside class="sidebar">
+            <div>
+                <h3>Categories</h3>
+                <ul class="categories">
+                    <li><a href="#">Maintenance (12)</a></li>
+                    <li><a href="#">Electric Vehicles (8)</a></li>
+                    <li><a href="#">Tires & Brakes (6)</a></li>
+                    <li><a href="#">Engine Care (5)</a></li>
+                    <li><a href="#">Safety Tips (4)</a></li>
+                    <li><a href="#">Industry News (3)</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Recent Posts</h3>
+                <ul class="recent-posts">
+                    <li><a href="#">Winter Prep Checklist</a></li>
+                    <li><a href="#">EV Battery Myths</a></li>
+                    <li><a href="#">Brake Pad Guide</a></li>
+                    <li><a href="#">Oil Change Frequency</a></li>
+                    <li><a href="#">Tire Rotation Benefits</a></li>
+                </ul>
+            </div>
+            <div class="newsletter">
+                <h3>Subscribe to Newsletter</h3>
+                <p>Get monthly tips and offers.</p>
+                <form onsubmit="alert('Subscribed! Thank you.'); return false;">
+                    <input type="email" placeholder="Your Email" required>
+                    <button type="submit">Subscribe</button>
+                </form>
+            </div>
+        </aside>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>AutoCare Pro</h3>
+                    <p>Your trusted partner for premium auto repair and maintenance.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></li>
+                        <li><a href="about.html" style="color: #ccc; text-decoration: none;">About</a></li>
+                        <li><a href="services.html" style="color: #ccc; text-decoration: none;">Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Engine Repair</a></li>
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Brake Service</a></li>
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Tire Alignment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Auto St, Mechanicsville, CA</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@autocarepro.com</p>
+                </div>
+            </div>
+            <p style="border-top: 1px solid #444; padding-top: 20px; margin-top: 20px;">&copy; 2023 AutoCare Pro. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('active'));
+        });
+    </script>
+</body>
+</html>

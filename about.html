@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn about AutoCare Pro's history, team, and commitment to excellence in auto repair.">
+    <title>AutoCare Pro | About Us</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto:wght@300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1a3a5f;
+            --secondary: #e63946;
+            --accent: #f4d03f;
+            --light: #f8f9fa;
+            --dark: #1d3557;
+            --gray: #6c757d;
+            --gradient: linear-gradient(135deg, var(--primary), var(--secondary));
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--gray);
+            background: var(--light);
+            overflow-x: hidden;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        /* Header - Same as Home */
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            transition: var(--transition);
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: var(--transition);
+        }
+        .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
+        .nav-links a:hover, .nav-links a.active { color: var(--secondary); }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: var(--primary);
+            transition: var(--transition);
+        }
+        /* Hero */
+        .hero {
+            background: var(--gradient), url('https://images.unsplash.com/photo-1556740749-887f6717d7e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-blend-mode: overlay;
+            background-size: cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        .hero::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); }
+        .hero-content { position: relative; z-index: 2; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; }
+        /* Sections */
+        section { padding: 80px 0; }
+        h2 {
+            font-size: 2.8rem;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--primary);
+            position: relative;
+        }
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+        /* History Timeline */
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: var(--gradient);
+        }
+        .timeline-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .timeline-item:nth-child(even) { grid-template-columns: 1fr 1fr; }
+        .timeline-content {
+            padding: 30px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+        }
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background: var(--accent);
+            border-radius: 50%;
+            left: -10px;
+            transform: translateX(-50%);
+        }
+        .timeline-item:nth-child(even) .timeline-content::before { right: -10px; left: auto; }
+        .timeline h3 { color: var(--primary); margin-bottom: 10px; }
+        /* Mission Vision */
+        .mission-vision { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; background: linear-gradient(135deg, #f8f9fa, white); padding: 60px; border-radius: 20px; margin: 60px 0; }
+        .mission-vision div h3 { color: var(--secondary); font-size: 2rem; margin-bottom: 20px; }
+        /* Team */
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .team-card {
+            text-align: center;
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: var(--transition);
+        }
+        .team-card:hover { transform: scale(1.05); }
+        .team-card img { width: 100%; height: 300px; object-fit: cover; }
+        .team-card-content { padding: 20px; }
+        .team-card h3 { color: var(--primary); }
+        .team-card p { color: var(--gray); }
+        /* Stats */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; text-align: center; background: var(--gradient); color: white; padding: 60px; border-radius: 20px; margin: 60px 0; }
+        .stat h3 { font-size: 3rem; color: var(--accent); margin-bottom: 10px; }
+        /* Certifications */
+        .certifications { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; }
+        .cert { padding: 20px; background: white; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); text-align: center; min-width: 150px; }
+        .cert i { font-size: 2.5rem; color: var(--secondary); margin-bottom: 10px; }
+        /* Footer - Same as Home */
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 20px;
+            text-align: center;
+        }
+        .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 40px; margin-bottom: 30px; }
+        .footer-col h3 { color: var(--accent); margin-bottom: 20px; }
+        .social-links { display: flex; justify-content: center; gap: 15px; margin-top: 20px; }
+        .social-links a { color: white; font-size: 1.5rem; transition: var(--transition); }
+        .social-links a:hover { color: var(--accent); transform: scale(1.2); }
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            .nav-links { position: fixed; top: 80px; left: -100%; width: 100%; height: calc(100vh - 80px); background: white; flex-direction: column; align-items: center; justify-content: center; transition: left 0.3s; }
+            .nav-links.active { left: 0; }
+            .timeline { padding: 0 20px; }
+            .timeline::before { left: 20px; }
+            .timeline-item { grid-template-columns: 1fr; gap: 0; }
+            .timeline-item:nth-child(even) .timeline-content { margin-left: 40px; }
+            .mission-vision { grid-template-columns: 1fr; padding: 40px 20px; }
+            .stats { grid-template-columns: repeat(2, 1fr); padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">Auto<span>Care</span> Pro</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html" class="active">About</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="gallery.html">Gallery</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content container">
+            <h1>Our Story of Excellence</h1>
+            <p>From a small garage to a leading auto repair powerhouse – driven by passion and precision.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Our Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2008: Humble Beginnings</h3>
+                        <p>Founded by auto enthusiast Mike Johnson with a single bay and a dream to provide honest repairs.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2015: Expansion Era</h3>
+                        <p>Grew to 5 bays, hired ASE-certified team, and partnered with major parts suppliers.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2020: Innovation Leap</h3>
+                        <p>Introduced advanced diagnostics and eco-friendly practices during challenging times.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>2023: Industry Leader</h3>
+                        <p>Now serving 5000+ vehicles annually with a 98% satisfaction rate.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mission-vision">
+        <div class="container">
+            <div style="grid-column: 1 / -1; text-align: center; margin-bottom: 40px;">
+                <h2>Our Core Values</h2>
+            </div>
+            <div>
+                <h3><i class="fas fa-bullseye" style="color: var(--accent); margin-right: 10px;"></i>Mission</h3>
+                <p>To deliver unparalleled auto repair services that prioritize safety, efficiency, and customer trust, ensuring every vehicle leaves our shop in optimal condition.</p>
+            </div>
+            <div>
+                <h3><i class="fas fa-eye" style="color: var(--accent); margin-right: 10px;"></i>Vision</h3>
+                <p>To be the go-to auto care provider in the region, innovating with technology and sustainability to set new standards in the industry.</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Meet Our Team</h2>
+            <div class="team-grid">
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mike Johnson">
+                    <div class="team-card-content">
+                        <h3>Mike Johnson</h3>
+                        <p>Founder & Lead Mechanic (20+ years)</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Sarah Lee">
+                    <div class="team-card-content">
+                        <h3>Sarah Lee</h3>
+                        <p>Electrical Specialist (ASE Certified)</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="John Ramirez">
+                    <div class="team-card-content">
+                        <h3>John Ramirez</h3>
+                        <p>Brake & Suspension Expert</p>
+                    </div>
+                </div>
+                <div class="team-card">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Lisa Chen">
+                    <div class="team-card-content">
+                        <h3>Lisa Chen</h3>
+                        <p>Customer Service Manager</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;">
+                <div class="stat">
+                    <h3>15+</h3>
+                    <p>Years in Business</p>
+                </div>
+                <div class="stat">
+                    <h3>50+</h3>
+                    <p>Certified Technicians</p>
+                </div>
+                <div class="stat">
+                    <h3>5000+</h3>
+                    <p>Vehicles Serviced</p>
+                </div>
+                <div class="stat">
+                    <h3>98%</h3>
+                    <p>Satisfaction Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <h2>Our Certifications</h2>
+            <div class="certifications">
+                <div class="cert">
+                    <i class="fas fa-certificate"></i>
+                    <h4>ASE Certified</h4>
+                    <p>Master Technicians</p>
+                </div>
+                <div class="cert">
+                    <i class="fas fa-shield-alt"></i>
+                    <h4>BBB Accredited</h4>
+                    <p>A+ Rating</p>
+                </div>
+                <div class="cert">
+                    <i class="fas fa-leaf"></i>
+                    <h4>Eco-Friendly</h4>
+                    <p>Green Practices</p>
+                </div>
+                <div class="cert">
+                    <i class="fas fa-tools"></i>
+                    <h4>OEM Partner</h4>
+                    <p>Genuine Parts</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-col">
+                    <h3>AutoCare Pro</h3>
+                    <p>Your trusted partner for premium auto repair and maintenance.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="index.html" style="color: #ccc; text-decoration: none;">Home</a></li>
+                        <li><a href="about.html" style="color: #ccc; text-decoration: none;">About</a></li>
+                        <li><a href="services.html" style="color: #ccc; text-decoration: none;">Services</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Services</h3>
+                    <ul style="list-style: none;">
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Engine Repair</a></li>
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Brake Service</a></li>
+                        <li><a href="#" style="color: #ccc; text-decoration: none;">Tire Alignment</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Info</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> 123 Auto St, Mechanicsville, CA</p>
+                    <p><i class="fas fa-phone"></i> (555) 123-4567</p>
+                    <p><i class="fas fa-envelope"></i> info@autocarepro.com</p>
+                </div>
+            </div>
+            <p style="border-top: 1px solid #444; padding-top: 20px; margin-top: 20px;">&copy; 2023 AutoCare Pro. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        }
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => document.querySelector('.nav-links').classList.remove('active'));
+        });
+    </script>
+</body>
+</html>
